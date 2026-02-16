@@ -1,0 +1,204 @@
+@import url("https://fonts.google.com/specimen/Istok+Web?preview.text=Sustainability&specimen.preview.text=Sustainability&categoryFilters=Feeling:%2FExpressive%2FBusiness;Sans+Serif:%2FSans%2FRounded&sort=popularity&selection.family=Istok+Web:wght@400;700&display=swap");
+
+/* Basic page setup */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "Istok Web", Arial, sans-serif;
+	line-height: 1.5;
+	background: #d6f1ff;
+	color: #0f172a;
+}
+
+/* Hero section */
+header {
+	/* Color overlay on top of the image */
+	background-image: linear-gradient(
+		rgba(0, 199, 253, 0.45),
+		rgba(0, 104, 181, 0.45)
+	),
+	url("img/louis-reed-EWZAHjBzdb8-unsplash.jpg");
+	background-size: stretch; /* Show the full image */
+	background-repeat: no-repeat; /* Do not tile the image */
+  background-position: center;
+	color: #ffffff;
+	padding: 68px 24px;
+}
+
+.hero {
+	max-width: 980px;
+	margin: 0 auto;
+  margin-bottom: 80px;
+	text-align: center;
+}
+
+.hero-logo {
+	width: 100px;
+	height: auto;
+	margin-bottom: 16px;
+}
+
+header h1 {
+	font-size: 3rem;
+	margin-bottom: 12px;
+}
+
+header p {
+	max-width: 700px;
+	margin: 0 auto;
+}
+
+/* Timeline layout */
+.timeline {
+	padding: 32px 24px 16px;
+	display: flex;
+	flex-direction: column;
+}
+
+.timeline-title {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+  text-align: center;
+  color:	#0068B5;
+	order: 1;
+}
+
+/* Scrollable row of cards */
+.timeline-cards {
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;
+	/* Prevent vertical scrolling in the card row */
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	margin: 0 10% 0;
+	padding: 12px 0 20px;
+	order: 2;
+}
+
+/* Each card is a panel with a background image */
+.card {
+	min-width: 225px;
+	max-width: 225px;
+  height: 300px;
+	background-size: cover;
+	background-position: center;
+	border-radius: 16px;
+	color: #ffffff;
+	padding: 18px;
+	position: relative;
+	scroll-snap-align: start;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Dark overlay to improve text readability */
+.card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.55);
+	border-radius: 16px;
+	z-index: 0;
+}
+
+.card h2,
+.card h3,
+.card p {
+	position: relative;
+	z-index: 1;
+}
+
+.card h2 {
+	font-size: 1.5rem;
+	margin-bottom: 4px;
+	text-align: center;
+}
+
+.card h3 {
+	font-size: 1rem;
+	margin-bottom: 10px;
+	text-align: center;
+}
+
+.card p {
+	font-size: 0.85rem;
+	text-align: center;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 14px 28px rgba(54, 109, 172, 0.6);
+}
+
+/* Reveal description on hover */
+.card:hover p {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Card background images */
+.card-1968 { background-image: url("img/1.jpg"); }
+.card-1971 { background-image: url("img/2.jpg"); }
+.card-1978 { background-image: url("img/3.jpg"); }
+.card-1985 { background-image: url("img/4.jpg"); }
+.card-2006 { background-image: url("img/5.png"); }
+.card-2020 { background-image: url("img/6.png"); }
+.card-2022 { background-image: url("img/7.jpg"); }
+.card-2023 { background-image: url("img/8.jpg"); }
+.card-2024 { background-image: url("img/9.jpg"); }
+
+.timeline-hint {
+	text-align: center;
+	padding: 16px 24px 32px;
+	color: #334155;
+	order: 3;
+}
+
+/* Small screen tweaks */
+@media (max-width: 600px) {
+	header h1 {
+		font-size: 1.8rem;
+    line-height: 1;
+	}
+
+  header p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    padding: 5% 10% 2%;
+  }
+
+  .timeline-title {
+    font-size: 1.8rem;
+    line-height: 1;
+    padding-top: 10%;
+  }
+
+	/* Place the hint below the title on small screens */
+	.timeline-hint {
+		order: 2;
+		padding: 0 24px 20px;
+	}
+
+	/* Stack cards vertically on small screens */
+	.timeline-cards {
+		flex-direction: column;
+		overflow-x: hidden;
+		overflow-y: visible;
+		margin: 0 30px 0;
+		padding: 12px 0 20px;
+		order: 3;
+	}
+
+	.card {
+		min-width: 100%;
+		max-width: 100%;
+		height: auto;
+	}
+}
